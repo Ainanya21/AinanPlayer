@@ -443,18 +443,17 @@
     const corona = btn.querySelector('.lg-eclipse-corona');
     const rays = btn.querySelector('.lg-eclipse-sun-rays');
     const core = btn.querySelector('.lg-eclipse-core');
+    const occult = btn.querySelector('.lg-eclipse-occult');
     const moon = btn.querySelector('.lg-eclipse-moon');
     if (!thumb) return;
 
-    const TRAVEL = 32; // 68px width - 6px padding - 2px border - 28px thumb
+    const TRAVEL = 30; // 66px width - 6px padding - 2px border - 28px thumb
     const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
     const lerp = (a, b, t) => a + (b - a) * t;
     const smooth = (a, b, v) => {
       const t = clamp((v - a) / (b - a));
       return t * t * (3 - 2 * t);
     };
-    const mixRgba = (c1, c2, t) =>
-      `rgba(${Math.round(lerp(c1[0], c2[0], t))}, ${Math.round(lerp(c1[1], c2[1], t))}, ${Math.round(lerp(c1[2], c2[2], t))}, ${lerp(c1[3], c2[3], t).toFixed(3)})`;
 
     function stepSpring(s, target, omega, zeta, dt) {
       const d = s.x - target;
@@ -507,54 +506,41 @@
     function render(rawT, pressVal) {
       const t = clamp(rawT, 0, 1);
       const eclipse = Math.exp(-Math.pow((t - 0.5) / 0.165, 2));
-      const vDark = clamp(t + eclipse * 0.24 * (1 - t));
 
       const tx = clamp(rawT, -0.05, 1.05) * TRAVEL;
       const sc = 1 - 0.06 * pressVal;
       thumb.style.transform = `translate3d(${tx.toFixed(2)}px, 0, 0) scale(${sc.toFixed(4)})`;
 
-      btn.style.background = mixRgba([240, 236, 230, 0.72], [20, 18, 16, 0.58], vDark);
-      btn.style.borderColor = mixRgba([255, 255, 255, 0.78], [255, 255, 255, 0.28], vDark);
+      if (slotSun) slotSun.style.opacity = (smooth(0.76, 1.0, t) * 0.72).toFixed(3);
+      if (slotMoon) slotMoon.style.opacity = (smooth(0.24, 0.0, t) * 0.72).toFixed(3);
 
-      const d0 = mixRgba([255, 255, 255, 0.94], [255, 255, 255, 0.24], vDark);
-      const d1 = mixRgba([236, 232, 224, 0.86], [28, 26, 24, 0.62], vDark);
-      const d2 = mixRgba([206, 200, 190, 0.80], [18, 16, 14, 0.78], vDark);
-      thumb.style.background = `linear-gradient(145deg, ${d0} 0%, ${d1} 54%, ${d2} 100%)`;
-
-      const rimBase = mixRgba([255, 255, 255, 0.92], [255, 255, 255, 0.62], vDark);
-      thumb.style.borderColor = eclipse > 0.15
-        ? mixRgba([255, 255, 255, 0.78], [255, 236, 194, 0.92], eclipse * 0.75)
-        : rimBase;
-
-      if (slotSun) slotSun.style.opacity = smooth(0.76, 1.0, t).toFixed(3);
-      if (slotMoon) slotMoon.style.opacity = smooth(0.24, 0.0, t).toFixed(3);
-
-      const raysVis = smooth(0.38, 0.0, t);
+      const sunVis = smooth(0.40, 0.0, t);
       if (rays) {
-        rays.style.opacity = raysVis.toFixed(3);
-        rays.style.transform = `scale(${lerp(0.46, 1, raysVis).toFixed(3)}) rotate(${lerp(28, 0, raysVis).toFixed(1)}deg)`;
+        rays.style.opacity = sunVis.toFixed(3);
+        rays.style.transform = `scale(${lerp(0.50, 1, sunVis).toFixed(3)}) rotate(${lerp(28, 0, sunVis).toFixed(1)}deg)`;
+      }
+      if (core) {
+        core.style.opacity = smooth(0.42, 0.05, t).toFixed(3);
+        core.style.transform = `scale(${lerp(1.35, 1, sunVis).toFixed(3)})`;
       }
 
       if (well) well.style.opacity = (eclipse * 0.90).toFixed(3);
       if (aura) aura.style.opacity = (eclipse * 0.98).toFixed(3);
       if (corona) {
         corona.style.opacity = eclipse.toFixed(3);
-        corona.style.transform = `scale(${lerp(0.82, 1.05, eclipse).toFixed(3)})`;
+        corona.style.transform = `scale(${lerp(0.84, 1.04, eclipse).toFixed(3)})`;
       }
-
-      if (core) {
-        const coreVis = smooth(0.78, 0.54, t);
-        const coreScale = 1 + 0.44 * eclipse;
-        const carve = smooth(0.48, 0.80, t);
-        core.style.opacity = coreVis.toFixed(3);
-        core.style.transform = `translate3d(${(carve * 2.8).toFixed(2)}px, ${(-carve * 2.2).toFixed(2)}px, 0) scale(${coreScale.toFixed(3)})`;
+      if (occult) {
+        const carve = smooth(0.48, 0.78, t);
+        occult.style.opacity = eclipse.toFixed(3);
+        occult.style.transform = `translate3d(${(carve * 2.4).toFixed(2)}px, ${(-carve * 1.8).toFixed(2)}px, 0) scale(${lerp(0.78, 1, eclipse).toFixed(3)})`;
       }
 
       if (moon) {
         const moonVis = smooth(0.46, 0.92, t);
         const moonT = smooth(0.46, 0.96, t);
         moon.style.opacity = moonVis.toFixed(3);
-        moon.style.transform = `scale(${lerp(0.76, 1, moonT).toFixed(3)}) rotate(${lerp(-24, 0, moonT).toFixed(1)}deg)`;
+        moon.style.transform = `scale(${lerp(0.78, 1, moonT).toFixed(3)}) rotate(${lerp(-22, 0, moonT).toFixed(1)}deg)`;
       }
     }
 
