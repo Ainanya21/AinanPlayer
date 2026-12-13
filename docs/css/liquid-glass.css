@@ -487,6 +487,158 @@ html.dark .lg-slide-thumb.is-dragging {
   background: rgba(255, 255, 255, 0.11);
 }
 
+/* Liquid-Glass "Solar Eclipse" Dark/Light Mode Toggle Switch */
+.lg-eclipse-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 68px;
+  height: 36px;
+  padding: 3px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(240, 236, 230, 0.72);
+  backdrop-filter: blur(18px) saturate(185%);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  box-shadow:
+    0 6px 18px -6px rgba(15, 23, 42, 0.18),
+    inset 0 1.5px 3px rgba(0, 0, 0, 0.10),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  outline: none;
+  flex-shrink: 0;
+}
+
+.lg-eclipse-toggle:focus-visible {
+  box-shadow: 0 0 0 2.5px rgba(59, 130, 246, 0.65);
+}
+
+.lg-eclipse-slot {
+  position: absolute;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.lg-eclipse-slot svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.lg-eclipse-slot-left {
+  left: 10px;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.lg-eclipse-slot-right {
+  right: 10px;
+  color: rgba(46, 42, 38, 0.62);
+}
+
+.lg-eclipse-thumb {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  border: 1.2px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(236, 232, 224, 0.86) 54%, rgba(206, 200, 190, 0.80) 100%);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.24),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.12);
+  will-change: transform;
+}
+
+.lg-eclipse-thumb::before {
+  content: '';
+  position: absolute;
+  top: 1.5px;
+  left: 50%;
+  width: 18px;
+  height: 9px;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0));
+  pointer-events: none;
+  z-index: 6;
+}
+
+.lg-eclipse-well {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(16, 14, 12, 0.94) 0%, rgba(18, 16, 14, 0.78) 54%, rgba(18, 16, 14, 0) 100%);
+  opacity: 0;
+  z-index: 1;
+}
+
+.lg-eclipse-aura {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 244, 210, 0) 32%, rgba(255, 248, 226, 0.92) 48%, rgba(255, 214, 132, 0.62) 64%, rgba(255, 214, 132, 0) 100%);
+  opacity: 0;
+  z-index: 2;
+}
+
+.lg-eclipse-corona {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  border: 1.8px solid #fff9ea;
+  box-shadow: 0 0 8px rgba(255, 232, 178, 0.95);
+  opacity: 0;
+  z-index: 3;
+}
+
+.lg-eclipse-sun-rays {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  z-index: 4;
+}
+
+.lg-eclipse-core {
+  position: absolute;
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 9999px;
+  background: #1e1b18;
+  z-index: 5;
+}
+
+.lg-eclipse-moon {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  color: #ffffff;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.72));
+  opacity: 0;
+  z-index: 5;
+}
+
+.lg-eclipse-moon svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
 /* Reduced Motion Fallback */
 @media (prefers-reduced-motion: reduce) {
   .lg-slide-label {
