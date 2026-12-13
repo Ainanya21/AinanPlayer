@@ -51,6 +51,10 @@
   <script src="js/ScrollTrigger.min.js"></script>
   <script src="js/ScrollToPlugin.min.js"></script>
 
+  <!-- Liquid Glass Optical UI System -->
+  <link rel="stylesheet" href="css/liquid-glass.css">
+  <script defer src="js/liquid-glass.js"></script>
+
   <style>
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
@@ -190,16 +194,16 @@
 <body class="bg-[#f8fafd] dark:bg-[#0b0f19] text-slate-800 dark:text-gray-100 font-sans antialiased selection:bg-brand-500 selection:text-white min-h-screen flex flex-col transition-colors duration-300">
 
   <!-- ================= TOP NAVIGATION ================= -->
-  <header id="mainHeader" class="sticky top-0 z-50 glass-nav transition-all duration-300">
-    <div id="navContainer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between transition-all duration-300">
+  <header id="mainHeader" class="sticky top-0 z-50 lg-header transition-all duration-300">
+    <div id="navContainer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between transition-all duration-300">
       <!-- Brand Logo & Title -->
-      <a href="#" class="flex items-center gap-3 group">
-        <img src="images/logo.png" alt="AinanPlayer Logo" class="w-9 h-9 transition-transform group-hover:scale-105 duration-300">
-        <span class="text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-slate-700 to-slate-500 dark:from-white dark:via-gray-100 dark:to-gray-400">
+      <a href="#" class="flex items-center gap-3 group px-3 py-1.5 rounded-full lg-surface lg-refract-pill lg-specular" data-lg-pull="4">
+        <img src="images/logo.png" alt="AinanPlayer Logo" class="w-8 h-8 transition-transform group-hover:scale-105 duration-300">
+        <span class="text-lg font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-slate-700 to-slate-500 dark:from-white dark:via-gray-100 dark:to-gray-400">
           AinanPlayer
         </span>
         <!-- Dual Version Badges -->
-        <div class="hidden sm:flex items-center gap-1.5">
+        <div class="hidden xl:flex items-center gap-1.5">
           <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
             v5.0.0 正式版
           </span>
@@ -209,19 +213,20 @@
         </div>
       </a>
 
-      <!-- Navigation Links -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-gray-300">
-        <a href="#features" class="nav-link hover:text-brand-600 dark:hover:text-white transition-colors" data-i18n="nav_features">特性亮点</a>
-        <a href="#showcase" class="nav-link hover:text-brand-600 dark:hover:text-white transition-colors" data-i18n="nav_showcase">界面预览</a>
-        <a href="#download" class="nav-link hover:text-brand-600 dark:hover:text-white transition-colors" data-i18n="nav_download">下载中心</a>
-        <a href="guide.html" target="_blank" class="nav-link hover:text-brand-600 dark:hover:text-white transition-colors" data-i18n="nav_guide">使用指南</a>
-        <a href="#faq" class="nav-link hover:text-brand-600 dark:hover:text-white transition-colors" data-i18n="nav_faq">常见问题</a>
+      <!-- Floating Liquid Glass Center Pill Navigation -->
+      <nav id="lgNavPill" class="hidden md:inline-flex items-center lg-nav-pill lg-surface lg-refract-pill lg-specular text-slate-700 dark:text-gray-200">
+        <div id="lgNavLens" class="lg-nav-lens lg-refract-lens" aria-hidden="true"></div>
+        <a href="#features" class="nav-link lg-nav-item hover:text-brand-600 dark:hover:text-white" data-i18n="nav_features">特性亮点</a>
+        <a href="#showcase" class="nav-link lg-nav-item hover:text-brand-600 dark:hover:text-white" data-i18n="nav_showcase">界面预览</a>
+        <a href="#download" class="nav-link lg-nav-item hover:text-brand-600 dark:hover:text-white" data-i18n="nav_download">下载中心</a>
+        <a href="guide.html" target="_blank" class="nav-link lg-nav-item hover:text-brand-600 dark:hover:text-white" data-i18n="nav_guide">使用指南</a>
+        <a href="#faq" class="nav-link lg-nav-item hover:text-brand-600 dark:hover:text-white" data-i18n="nav_faq">常见问题</a>
       </nav>
 
       <!-- Action Buttons (Theme, Lang, Sponsor, GitHub) -->
-      <div class="flex items-center gap-2.5 sm:gap-3">
+      <div class="flex items-center gap-2 sm:gap-2.5">
         <!-- Theme Toggle Button -->
-        <button id="themeToggle" class="p-1.5 sm:px-2 sm:py-1 rounded-lg border border-slate-300 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-slate-100 dark:hover:bg-gray-700 text-slate-700 dark:text-gray-200 transition shadow-sm active:scale-95" title="切换深色/浅色模式">
+        <button id="themeToggle" class="w-9 h-9 flex items-center justify-center rounded-full lg-surface lg-refract-pill lg-specular lg-btn text-slate-700 dark:text-gray-200" data-lg-pull="6" title="切换深色/浅色模式">
           <!-- Sun icon (shown in dark mode, click to light) -->
           <svg id="themeSun" class="w-4 h-4 hidden dark:block text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9h-1m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
           <!-- Moon icon (shown in light mode, click to dark) -->
@@ -229,18 +234,18 @@
         </button>
 
         <!-- Language Switcher -->
-        <button id="langToggle" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-300 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-slate-100 dark:hover:bg-gray-700 text-slate-700 dark:text-gray-200 transition shadow-sm active:scale-95">
+        <button id="langToggle" class="h-9 px-3 text-xs font-semibold rounded-full lg-surface lg-refract-pill lg-specular lg-btn text-slate-700 dark:text-gray-200" data-lg-pull="6">
           EN
         </button>
 
         <!-- Sponsor Button -->
-        <button onclick="openSponsorModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-pink-500/10 border border-pink-500/30 text-pink-600 dark:text-pink-300 hover:bg-pink-500/20 transition active:scale-95">
+        <button onclick="openSponsorModal()" class="hidden sm:flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold rounded-full lg-surface lg-refract-pill lg-specular lg-btn text-pink-600 dark:text-pink-300" data-lg-pull="6">
           <svg class="w-3.5 h-3.5 text-pink-500 dark:text-pink-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
           <span data-i18n="btn_sponsor">打赏支持</span>
         </button>
 
         <!-- GitHub Repo Button -->
-        <a href="https://github.com/Ainanya21/AinanPlayer" target="_blank" class="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 hover:bg-slate-800 text-white dark:bg-white/10 dark:hover:bg-white/15 dark:border dark:border-white/10 transition active:scale-95">
+        <a href="https://github.com/Ainanya21/AinanPlayer" target="_blank" class="flex items-center gap-1.5 sm:gap-2 h-9 px-3.5 text-xs font-semibold rounded-full lg-btn lg-btn-tinted lg-specular" data-lg-pull="6">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
           <span>GitHub</span>
         </a>
@@ -249,15 +254,16 @@
   </header>
 
   <!-- ================= HERO SECTION ================= -->
-  <section class="relative pt-16 sm:pt-20 pb-24 sm:pb-28 hero-gradient glow-effect overflow-hidden">
-    <!-- Ambient Aurora Floating Orbs -->
-    <div id="auroraOrb1" class="aurora-sphere w-[520px] h-[520px] -top-24 -left-20 bg-blue-500/20 dark:bg-blue-600/25"></div>
-    <div id="auroraOrb2" class="aurora-sphere w-[480px] h-[480px] -bottom-24 -right-16 bg-purple-500/15 dark:bg-purple-600/20"></div>
+  <section class="relative pt-12 sm:pt-16 pb-24 sm:pb-28 hero-gradient lg-drafting-grid glow-effect overflow-hidden">
+    <!-- Ambient Aurora Floating Orbs (Vivid backdrop for Liquid Glass refraction) -->
+    <div id="auroraOrb1" class="aurora-sphere w-[540px] h-[540px] -top-24 -left-20 bg-blue-500/25 dark:bg-blue-600/30"></div>
+    <div id="auroraOrb2" class="aurora-sphere w-[500px] h-[500px] -bottom-24 -right-16 bg-purple-500/20 dark:bg-purple-600/25"></div>
+    <div class="aurora-sphere w-[420px] h-[420px] top-1/3 left-1/2 -translate-x-1/2 bg-cyan-400/15 dark:bg-sky-500/15"></div>
 
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       
       <!-- Release Announcement Badge -->
-      <div id="heroBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card shimmer-badge text-xs font-medium text-slate-700 dark:text-brand-300 mb-8 shadow-sm">
+      <div id="heroBadge" class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full lg-surface lg-refract-pill lg-specular shimmer-badge text-xs font-semibold text-slate-700 dark:text-brand-300 mb-8" data-lg-pull="4">
         <span class="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
         <span data-i18n="hero_badge">v5.0.0 正式版稳定畅享 • v5.6.0 内测版抢先体验</span>
       </div>
@@ -276,26 +282,46 @@
       </p>
 
       <!-- Primary CTA Buttons -->
-      <div id="heroCtas" class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+      <div id="heroCtas" class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-9">
         <!-- Setup.exe Download Button -->
         <a href="#download"
-           class="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold shadow-lg shadow-blue-500/25 transition-all duration-300 hover:scale-[1.02] active:scale-95">
+           class="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-2xl lg-btn lg-btn-tinted lg-specular font-semibold" data-lg-pull="8">
           <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.901-1.799"/></svg>
           <div class="text-left">
-            <div class="text-xs text-blue-200" data-i18n="btn_install_sub">前往下载中心</div>
+            <div class="text-xs text-blue-100/90" data-i18n="btn_install_sub">前往下载中心</div>
             <div class="text-base font-bold" data-i18n="btn_install_main">下载正式版 / 内测版安装包</div>
           </div>
         </a>
 
         <!-- Portable.zip Download Button -->
         <a href="https://github.com/Ainanya21/AinanPlayer/releases" target="_blank"
-           class="w-full sm:w-auto flex items-center justify-center gap-3 px-7 py-4 rounded-xl glass-card hover:bg-slate-100 dark:hover:bg-white/10 text-slate-800 dark:text-white font-semibold transition-all duration-300 hover:scale-[1.02] active:scale-95">
+           class="w-full sm:w-auto flex items-center justify-center gap-3 px-7 py-4 rounded-2xl lg-surface lg-refract-pill lg-specular lg-btn text-slate-800 dark:text-white font-semibold" data-lg-pull="8">
           <svg class="w-5 h-5 text-slate-500 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
           <div class="text-left">
             <div class="text-xs text-slate-500 dark:text-gray-400" data-i18n="btn_portable_sub">GitHub Releases 列表</div>
             <div class="text-base font-bold" data-i18n="btn_portable_main">浏览全部历史与绿色包</div>
           </div>
         </a>
+      </div>
+
+      <!-- Interactive Liquid Glass "Slide to Explore" Pill -->
+      <div class="flex justify-center mb-10">
+        <div id="lgSlideTrack"
+             class="lg-slide-track lg-surface lg-refract-pill lg-specular"
+             role="slider"
+             tabindex="0"
+             aria-label="滑动探索 AinanPlayer"
+             aria-valuemin="0"
+             aria-valuemax="100"
+             aria-valuenow="0">
+          <div id="lgSlideFill" class="lg-slide-fill" aria-hidden="true"></div>
+          <span id="lgSlideLabel" class="lg-slide-label" data-i18n="slide_explore">向右滑动 · 液态玻璃折射预览</span>
+          <div id="lgSlideThumb" class="lg-slide-thumb lg-refract-lens" aria-hidden="true">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </div>
+        </div>
       </div>
 
       <!-- Quick Platform & Community Meta -->
@@ -329,31 +355,34 @@
         </p>
       </div>
 
-      <!-- Showcase Tabs (Clean text without emojis) -->
-      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8">
-        <button onclick="switchTab('home')" id="tab-home" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-brand-600 text-white shadow-md shadow-brand-500/20">
-          <span data-i18n="tab_home">首页精选推荐</span>
-        </button>
-        <button onclick="switchTab('detail')" id="tab-detail" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-gray-800/80 hover:bg-slate-50 dark:hover:bg-gray-700 text-slate-700 dark:text-gray-300 border border-slate-200 dark:border-transparent">
-          <span data-i18n="tab_detail">影视详情与选集</span>
-        </button>
-        <button onclick="switchTab('detail2')" id="tab-detail2" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-gray-800/80 hover:bg-slate-50 dark:hover:bg-gray-700 text-slate-700 dark:text-gray-300 border border-slate-200 dark:border-transparent">
-          <span data-i18n="tab_detail2">演职员与推荐</span>
-        </button>
-        <button onclick="switchTab('live')" id="tab-live" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-gray-800/80 hover:bg-slate-50 dark:hover:bg-gray-700 text-slate-700 dark:text-gray-300 border border-slate-200 dark:border-transparent">
-          <span data-i18n="tab_live">IPTV 电视直播</span>
-        </button>
-        <button onclick="switchTab('player')" id="tab-player" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-gray-800/80 hover:bg-slate-50 dark:hover:bg-gray-700 text-slate-700 dark:text-gray-300 border border-slate-200 dark:border-transparent">
-          <span data-i18n="tab_player">4K MPV 极速播放</span>
-        </button>
-        <button onclick="switchTab('settings')" id="tab-settings" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-gray-800/80 hover:bg-slate-50 dark:hover:bg-gray-700 text-slate-700 dark:text-gray-300 border border-slate-200 dark:border-transparent">
-          <span data-i18n="tab_settings">外观与个性化配置</span>
-        </button>
+      <!-- Showcase Tabs (Liquid Glass Sliding Magnifying Lens) -->
+      <div class="flex justify-center mb-9">
+        <div id="showcaseTabsTrack" class="lg-tabs-track lg-surface lg-refract-pill lg-specular">
+          <div id="showcaseTabsLens" class="lg-tabs-lens lg-refract-lens" aria-hidden="true"></div>
+          <button onclick="switchTab('home')" id="tab-home" class="tab-btn lg-tab-item is-active px-4 py-2 text-sm font-semibold text-white">
+            <span data-i18n="tab_home">首页精选推荐</span>
+          </button>
+          <button onclick="switchTab('detail')" id="tab-detail" class="tab-btn lg-tab-item px-4 py-2 text-sm font-semibold text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white">
+            <span data-i18n="tab_detail">影视详情与选集</span>
+          </button>
+          <button onclick="switchTab('detail2')" id="tab-detail2" class="tab-btn lg-tab-item px-4 py-2 text-sm font-semibold text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white">
+            <span data-i18n="tab_detail2">演职员与推荐</span>
+          </button>
+          <button onclick="switchTab('live')" id="tab-live" class="tab-btn lg-tab-item px-4 py-2 text-sm font-semibold text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white">
+            <span data-i18n="tab_live">IPTV 电视直播</span>
+          </button>
+          <button onclick="switchTab('player')" id="tab-player" class="tab-btn lg-tab-item px-4 py-2 text-sm font-semibold text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white">
+            <span data-i18n="tab_player">4K MPV 极速播放</span>
+          </button>
+          <button onclick="switchTab('settings')" id="tab-settings" class="tab-btn lg-tab-item px-4 py-2 text-sm font-semibold text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white">
+            <span data-i18n="tab_settings">外观与个性化配置</span>
+          </button>
+        </div>
       </div>
 
       <!-- Interactive Preview Card with 3D Parallax Tilt -->
       <div id="showcaseWrapper" class="perspective-container">
-        <div id="showcaseCard" class="tilt-card relative rounded-2xl glass-card overflow-hidden shadow-2xl border border-slate-200 dark:border-white/10 group">
+        <div id="showcaseCard" class="tilt-card relative rounded-3xl lg-surface lg-refract-card lg-specular overflow-hidden shadow-2xl group">
           <!-- Mock Browser / Window Titlebar -->
           <div class="px-4 py-3 bg-slate-200/80 dark:bg-gray-900/90 border-b border-slate-300 dark:border-gray-800 flex items-center justify-between text-xs text-slate-600 dark:text-gray-400">
             <div class="flex items-center gap-2">
@@ -381,7 +410,7 @@
   </section>
 
   <!-- ================= CORE FEATURES ================= -->
-  <section id="features" class="py-24 relative glow-effect">
+  <section id="features" class="py-24 relative lg-drafting-grid glow-effect">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div id="featuresHeader" class="text-center max-w-3xl mx-auto mb-16">
@@ -395,7 +424,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         
         <!-- Feature 1: WinUI 3 Fluent 2 -->
-        <div class="feature-card p-6 rounded-2xl glass-card hover:border-brand-500/50 transition-all duration-300 group">
+        <div class="feature-card p-6 rounded-3xl lg-surface lg-refract-card lg-specular transition-all duration-300 group">
           <div class="feature-icon w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-5 group-hover:scale-110 transition-transform">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
           </div>
@@ -406,7 +435,7 @@
         </div>
 
         <!-- Feature 2: Dual MPV Engine -->
-        <div class="feature-card p-6 rounded-2xl glass-card hover:border-indigo-500/50 transition-all duration-300 group">
+        <div class="feature-card p-6 rounded-3xl lg-surface lg-refract-card lg-specular transition-all duration-300 group">
           <div class="feature-icon w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 mb-5 group-hover:scale-110 transition-transform">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
           </div>
@@ -417,7 +446,7 @@
         </div>
 
         <!-- Feature 3: Dynamic Spider & Cloud Drive -->
-        <div class="feature-card p-6 rounded-2xl glass-card hover:border-purple-500/50 transition-all duration-300 group">
+        <div class="feature-card p-6 rounded-3xl lg-surface lg-refract-card lg-specular transition-all duration-300 group">
           <div class="feature-icon w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400 mb-5 group-hover:scale-110 transition-transform">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
           </div>
@@ -428,7 +457,7 @@
         </div>
 
         <!-- Feature 4: IPTV Live Streaming & EPG -->
-        <div class="feature-card p-6 rounded-2xl glass-card hover:border-pink-500/50 transition-all duration-300 group">
+        <div class="feature-card p-6 rounded-3xl lg-surface lg-refract-card lg-specular transition-all duration-300 group">
           <div class="feature-icon w-12 h-12 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-pink-600 dark:text-pink-400 mb-5 group-hover:scale-110 transition-transform">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
           </div>
@@ -439,7 +468,7 @@
         </div>
 
         <!-- Feature 5: Immersive Top Bar & Frosted Glass -->
-        <div class="feature-card p-6 rounded-2xl glass-card hover:border-cyan-500/50 transition-all duration-300 group">
+        <div class="feature-card p-6 rounded-3xl lg-surface lg-refract-card lg-specular transition-all duration-300 group">
           <div class="feature-icon w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-600 dark:text-cyan-400 mb-5 group-hover:scale-110 transition-transform">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm0 4h16"/></svg>
           </div>
@@ -450,7 +479,7 @@
         </div>
 
         <!-- Feature 6: Lightning IO & Pure -->
-        <div class="feature-card p-6 rounded-2xl glass-card hover:border-emerald-500/50 transition-all duration-300 group">
+        <div class="feature-card p-6 rounded-3xl lg-surface lg-refract-card lg-specular transition-all duration-300 group">
           <div class="feature-icon w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-5 group-hover:scale-110 transition-transform">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
           </div>
@@ -477,23 +506,26 @@
         </p>
       </div>
 
-      <!-- Version Selector Tabs -->
-      <div class="flex items-center justify-center gap-3 mb-10">
-        <button onclick="switchVersion('stable')" id="ver-tab-stable" class="ver-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-emerald-600 text-white shadow-md shadow-emerald-500/20 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
-          <span>v5.0.0 正式稳定版</span>
-        </button>
-        <button onclick="switchVersion('beta')" id="ver-tab-beta" class="ver-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-white dark:bg-gray-800 text-slate-700 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-700 border border-slate-200 dark:border-transparent flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-pink-500"></span>
-          <span>v5.6.0 最新内测版</span>
-          <span class="px-1.5 py-0.5 text-[10px] rounded bg-pink-500/15 text-pink-600 dark:text-pink-400 font-semibold" data-i18n="tag_sponsor_only">捐赠专属</span>
-        </button>
+      <!-- Version Selector Tabs (Liquid Glass Sliding Lens) -->
+      <div class="flex justify-center mb-10">
+        <div id="versionTabsTrack" class="lg-tabs-track lg-surface lg-refract-pill lg-specular">
+          <div id="versionTabsLens" class="lg-tabs-lens lg-refract-lens lg-lens-emerald" aria-hidden="true"></div>
+          <button onclick="switchVersion('stable')" id="ver-tab-stable" class="ver-btn lg-tab-item is-active px-5 py-2.5 text-sm font-bold text-white flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full lg-stable-dot animate-pulse"></span>
+            <span>v5.0.0 正式稳定版</span>
+          </button>
+          <button onclick="switchVersion('beta')" id="ver-tab-beta" class="ver-btn lg-tab-item px-5 py-2.5 text-sm font-bold text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full lg-beta-dot"></span>
+            <span>v5.6.0 最新内测版</span>
+            <span class="lg-beta-tag px-1.5 py-0.5 text-[10px] rounded-full bg-pink-500/20 text-pink-600 dark:text-pink-300 font-semibold" data-i18n="tag_sponsor_only">捐赠专属</span>
+          </button>
+        </div>
       </div>
 
       <!-- Stable Cards Container -->
       <div id="ver-content-stable" class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
         <!-- Setup Installer Card (Stable) -->
-        <div class="p-8 rounded-2xl glass-card border-emerald-500/30 flex flex-col justify-between relative overflow-hidden">
+        <div class="p-8 rounded-3xl lg-surface lg-refract-card lg-specular border-emerald-500/30 flex flex-col justify-between relative overflow-hidden">
           <div class="absolute top-0 right-0 px-4 py-1 bg-emerald-600 text-[11px] font-bold text-white uppercase rounded-bl-xl tracking-wider">
             正式版推荐
           </div>
@@ -521,14 +553,14 @@
           </div>
 
           <a href="https://github.com/Ainanya21/AinanPlayer/releases/tag/v5.0.0" target="_blank"
-             class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-center text-sm transition shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2">
+             class="w-full py-3.5 px-4 rounded-2xl lg-btn lg-btn-emerald lg-specular font-semibold text-center text-sm flex items-center justify-center gap-2" data-lg-pull="6">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
             <span>下载 v5.0.0 正式版安装包 (Setup.exe)</span>
           </a>
         </div>
 
         <!-- Portable Zip Card (Stable) -->
-        <div class="p-8 rounded-2xl glass-card flex flex-col justify-between">
+        <div class="p-8 rounded-3xl lg-surface lg-refract-card lg-specular flex flex-col justify-between">
           <div>
             <div class="text-xs font-bold text-slate-500 dark:text-gray-400 mb-1">STABLE PORTABLE • v5.0.0</div>
             <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">免安装便携版 (Portable)</h3>
@@ -553,7 +585,7 @@
           </div>
 
           <a href="https://github.com/Ainanya21/AinanPlayer/releases/tag/v5.0.0" target="_blank"
-             class="w-full py-3.5 px-4 rounded-xl bg-slate-900 dark:bg-white/10 hover:bg-slate-800 dark:hover:bg-white/15 text-white font-semibold text-center text-sm transition border border-transparent dark:border-white/10 flex items-center justify-center gap-2">
+             class="w-full py-3.5 px-4 rounded-2xl lg-surface lg-refract-pill lg-specular lg-btn text-slate-900 dark:text-white font-semibold text-center text-sm flex items-center justify-center gap-2" data-lg-pull="6">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
             <span>下载 v5.0.0 正式版便携包 (Portable.zip)</span>
           </a>
@@ -563,7 +595,7 @@
       <!-- Beta Cards Container (Hidden by default, switched via tab) -->
       <div id="ver-content-beta" class="hidden grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
         <!-- Setup Installer Card (Beta) -->
-        <div class="p-8 rounded-2xl glass-card border-pink-500/30 flex flex-col justify-between relative overflow-hidden">
+        <div class="p-8 rounded-3xl lg-surface lg-refract-card lg-specular border-pink-500/30 flex flex-col justify-between relative overflow-hidden">
           <div class="absolute top-0 right-0 px-4 py-1 bg-gradient-to-r from-pink-600 to-rose-600 text-[11px] font-bold text-white uppercase rounded-bl-xl tracking-wider">
             捐赠专属内测
           </div>
@@ -591,14 +623,14 @@
           </div>
 
           <button onclick="openSponsorModal('beta')"
-             class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-white font-semibold text-center text-sm transition shadow-lg shadow-pink-600/25 flex items-center justify-center gap-2">
+             class="w-full py-3.5 px-4 rounded-2xl lg-btn lg-btn-pink lg-specular font-semibold text-center text-sm flex items-center justify-center gap-2" data-lg-pull="6">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
             <span>捐赠支持获取 v5.6.0 内测版安装包</span>
           </button>
         </div>
 
         <!-- Portable Zip Card (Beta) -->
-        <div class="p-8 rounded-2xl glass-card border-pink-500/30 flex flex-col justify-between relative overflow-hidden">
+        <div class="p-8 rounded-3xl lg-surface lg-refract-card lg-specular border-pink-500/30 flex flex-col justify-between relative overflow-hidden">
           <div class="absolute top-0 right-0 px-4 py-1 bg-gradient-to-r from-pink-600 to-rose-600 text-[11px] font-bold text-white uppercase rounded-bl-xl tracking-wider">
             捐赠专属内测
           </div>
@@ -626,7 +658,7 @@
           </div>
 
           <button onclick="openSponsorModal('beta')"
-             class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-white font-semibold text-center text-sm transition shadow-lg shadow-pink-600/25 flex items-center justify-center gap-2">
+             class="w-full py-3.5 px-4 rounded-2xl lg-btn lg-btn-pink lg-specular font-semibold text-center text-sm flex items-center justify-center gap-2" data-lg-pull="6">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
             <span>捐赠支持获取 v5.6.0 内测便携包</span>
           </button>
@@ -648,7 +680,7 @@
       <div class="space-y-4">
         
         <!-- FAQ 1 -->
-        <div class="faq-item rounded-xl glass-card border border-slate-200 dark:border-white/10 overflow-hidden transition-all duration-300">
+        <div class="faq-item rounded-2xl lg-surface lg-refract-card lg-specular overflow-hidden transition-all duration-300">
           <button onclick="toggleFaq(1)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-slate-800 dark:text-white hover:text-brand-600 dark:hover:text-brand-300 transition">
             <span data-i18n="q1">Q: AinanPlayer 本身自带影视资源吗？</span>
             <svg id="faq-icon-1" class="w-5 h-5 transform transition-transform duration-300 text-slate-400 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -661,7 +693,7 @@
         </div>
 
         <!-- FAQ 2 -->
-        <div class="faq-item rounded-xl glass-card border border-slate-200 dark:border-white/10 overflow-hidden transition-all duration-300">
+        <div class="faq-item rounded-2xl lg-surface lg-refract-card lg-specular overflow-hidden transition-all duration-300">
           <button onclick="toggleFaq(2)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-slate-800 dark:text-white hover:text-brand-600 dark:hover:text-brand-300 transition">
             <span data-i18n="q2">Q: 运行或安装时 Windows Defender 提示“未知发布者”是否安全？</span>
             <svg id="faq-icon-2" class="w-5 h-5 transform transition-transform duration-300 text-slate-400 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -674,7 +706,7 @@
         </div>
 
         <!-- FAQ 3 -->
-        <div class="faq-item rounded-xl glass-card border border-slate-200 dark:border-white/10 overflow-hidden transition-all duration-300">
+        <div class="faq-item rounded-2xl lg-surface lg-refract-card lg-specular overflow-hidden transition-all duration-300">
           <button onclick="toggleFaq(3)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-slate-800 dark:text-white hover:text-brand-600 dark:hover:text-brand-300 transition">
             <span data-i18n="q3">Q: 内置 Yaozhi-MPV 与外置自定义 MPV 内核有什么区别？</span>
             <svg id="faq-icon-3" class="w-5 h-5 transform transition-transform duration-300 text-slate-400 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -687,7 +719,7 @@
         </div>
 
         <!-- FAQ 4 -->
-        <div class="faq-item rounded-xl glass-card border border-slate-200 dark:border-white/10 overflow-hidden transition-all duration-300">
+        <div class="faq-item rounded-2xl lg-surface lg-refract-card lg-specular overflow-hidden transition-all duration-300">
           <button onclick="toggleFaq(4)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-slate-800 dark:text-white hover:text-brand-600 dark:hover:text-brand-300 transition">
             <span data-i18n="q4">Q: 正式版与内测版有什么区别？如何获取内测版？</span>
             <svg id="faq-icon-4" class="w-5 h-5 transform transition-transform duration-300 text-slate-400 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -735,13 +767,13 @@
   </footer>
 
   <!-- ================= FLOATING BACK TO TOP ================= -->
-  <button id="backToTop" onclick="scrollToTop()" class="fixed bottom-6 right-6 z-40 p-3 rounded-full glass-card hover:bg-slate-100 dark:hover:bg-gray-800 text-slate-700 dark:text-gray-200 border border-slate-200 dark:border-white/10 shadow-xl opacity-0 pointer-events-none transition-all duration-300 hover:scale-110 active:scale-95 group" title="回到顶部">
+  <button id="backToTop" onclick="scrollToTop()" class="fixed bottom-6 right-6 z-40 w-12 h-12 flex items-center justify-center rounded-full lg-surface lg-refract-pill lg-specular lg-btn text-slate-700 dark:text-gray-100 opacity-0 pointer-events-none group" data-lg-pull="8" title="回到顶部">
     <svg class="w-5 h-5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
   </button>
 
   <!-- ================= SPONSOR MODAL ================= -->
-  <div id="sponsorModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-md hidden items-center justify-center p-4">
-    <div id="sponsorModalCard" class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/10 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative text-slate-800 dark:text-white">
+  <div id="sponsorModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md hidden items-center justify-center p-4">
+    <div id="sponsorModalCard" class="lg-surface lg-refract-card lg-specular rounded-3xl max-w-lg w-full p-6 shadow-2xl relative text-slate-800 dark:text-white">
       
       <button onclick="closeSponsorModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 dark:text-gray-400 dark:hover:text-white transition">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -836,22 +868,22 @@
     let currentTab = 'home';
     let currentLang = 'zh';
 
-    // Showcase Tab Switcher with GSAP Animation
+    // Showcase Tab Switcher with Liquid Glass Sliding Lens & GSAP Animation
     function switchTab(tabKey) {
       if (!showcaseTabs[tabKey]) return;
       currentTab = tabKey;
 
-      // Update tabs styling
+      // Update tabs active state and slide the magnifying glass lens
       document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.remove('bg-brand-600', 'text-white', 'shadow-md', 'shadow-brand-500/20');
-        btn.classList.add('bg-white', 'dark:bg-gray-800/80', 'text-slate-700', 'dark:text-gray-300', 'border', 'border-slate-200', 'dark:border-transparent');
+        btn.classList.remove('is-active', 'text-white');
+        btn.classList.add('text-slate-700', 'dark:text-gray-300');
       });
       const activeBtn = document.getElementById('tab-' + tabKey);
       if (activeBtn) {
-        activeBtn.classList.add('bg-brand-600', 'text-white', 'shadow-md', 'shadow-brand-500/20');
-        activeBtn.classList.remove('bg-white', 'dark:bg-gray-800/80', 'text-slate-700', 'dark:text-gray-300', 'border', 'border-slate-200', 'dark:border-transparent');
-        if (typeof gsap !== 'undefined') {
-          gsap.fromTo(activeBtn, { scale: 0.94 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' });
+        activeBtn.classList.add('is-active', 'text-white');
+        activeBtn.classList.remove('text-slate-700', 'dark:text-gray-300');
+        if (window.LiquidGlassUI) {
+          window.LiquidGlassUI.positionTabLens('showcaseTabsTrack', 'showcaseTabsLens', activeBtn);
         }
       }
 
@@ -874,7 +906,7 @@
       titleElem.innerText = currentLang === 'zh' ? tabData.titleZh : tabData.titleEn;
     }
 
-    // Version switcher with GSAP transition (Stable vs Beta)
+    // Version switcher with Liquid Glass Sliding Lens & GSAP transition (Stable vs Beta)
     function switchVersion(ver) {
       const stableTab = document.getElementById('ver-tab-stable');
       const betaTab = document.getElementById('ver-tab-beta');
@@ -882,8 +914,13 @@
       const betaContent = document.getElementById('ver-content-beta');
 
       if (ver === 'stable') {
-        stableTab.className = 'ver-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-emerald-600 text-white shadow-md shadow-emerald-500/20 flex items-center gap-2';
-        betaTab.className = 'ver-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-white dark:bg-gray-800 text-slate-700 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-700 border border-slate-200 dark:border-transparent flex items-center gap-2';
+        stableTab.classList.add('is-active', 'text-white');
+        stableTab.classList.remove('text-slate-700', 'dark:text-gray-300');
+        betaTab.classList.remove('is-active', 'text-white');
+        betaTab.classList.add('text-slate-700', 'dark:text-gray-300');
+        if (window.LiquidGlassUI) {
+          window.LiquidGlassUI.positionTabLens('versionTabsTrack', 'versionTabsLens', stableTab, 'lg-lens-emerald');
+        }
         
         betaContent.classList.remove('grid');
         betaContent.classList.add('hidden');
@@ -893,8 +930,13 @@
           gsap.fromTo(stableContent, { autoAlpha: 0, y: 20, scale: 0.98 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.4, ease: 'power2.out' });
         }
       } else {
-        betaTab.className = 'ver-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-brand-600 text-white shadow-md shadow-brand-500/20 flex items-center gap-2';
-        stableTab.className = 'ver-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-white dark:bg-gray-800 text-slate-700 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-700 border border-slate-200 dark:border-transparent flex items-center gap-2';
+        betaTab.classList.add('is-active', 'text-white');
+        betaTab.classList.remove('text-slate-700', 'dark:text-gray-300');
+        stableTab.classList.remove('is-active', 'text-white');
+        stableTab.classList.add('text-slate-700', 'dark:text-gray-300');
+        if (window.LiquidGlassUI) {
+          window.LiquidGlassUI.positionTabLens('versionTabsTrack', 'versionTabsLens', betaTab, 'lg-lens-pink');
+        }
         
         stableContent.classList.remove('grid');
         stableContent.classList.add('hidden');
@@ -1032,6 +1074,7 @@
         btn_install_main: '下载正式版 / 内测版安装包',
         btn_portable_sub: 'GitHub Releases 列表',
         btn_portable_main: '浏览全部历史与绿色包',
+        slide_explore: '向右滑动 · 液态玻璃折射预览',
         meta_system: '适配 Windows 10 (1809+) / Windows 11',
         meta_runtime: '自带完整环境 • 无需额外装运行库',
         meta_telegram: 'Telegram 官方频道',
@@ -1093,6 +1136,7 @@
         btn_install_main: 'Download Stable / Beta Setup',
         btn_portable_sub: 'GitHub Releases',
         btn_portable_main: 'Browse All History & Portable',
+        slide_explore: 'Slide to explore AinanPlayer',
         meta_system: 'Windows 10 (1809+) / Windows 11 (64-bit)',
         meta_runtime: 'Fully Self-Contained • No extra runtimes needed',
         meta_telegram: 'Official Telegram Channel',
@@ -1155,9 +1199,12 @@
         }
       });
 
-      // Update current preview title
+      // Update current preview title & re-fit Liquid Glass sliding lenses
       const tabData = showcaseTabs[currentTab];
       document.getElementById('previewTitle').innerText = currentLang === 'zh' ? tabData.titleZh : tabData.titleEn;
+      if (window.LiquidGlassUI) {
+        requestAnimationFrame(() => window.LiquidGlassUI.refreshLenses());
+      }
     });
 
     // Close modals on Esc key
@@ -1193,18 +1240,15 @@
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // 1. Header Elevation on Scroll
+        // 1. Floating Liquid Glass Header Compact Height on Scroll
         ScrollTrigger.create({
           start: "top -30",
           onUpdate: (self) => {
-            const header = document.getElementById('mainHeader');
             const navContainer = document.getElementById('navContainer');
             if (self.scroll() > 30) {
-              header.classList.add('glass-nav-elevated');
-              gsap.to(navContainer, { height: 56, duration: 0.25, ease: "power2.out" });
+              gsap.to(navContainer, { height: 64, duration: 0.28, ease: "power2.out" });
             } else {
-              header.classList.remove('glass-nav-elevated');
-              gsap.to(navContainer, { height: 64, duration: 0.25, ease: "power2.out" });
+              gsap.to(navContainer, { height: 80, duration: 0.28, ease: "power2.out" });
             }
           }
         });

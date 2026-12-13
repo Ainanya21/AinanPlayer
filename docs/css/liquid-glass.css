@@ -1,0 +1,500 @@
+/* ============================================================================
+   AinanPlayer Official Website - Liquid Glass UI System
+   Inspired by Apple Liquid Glass & liquidglass.onemorethink.dev
+   Optical SDF refraction, chromatic rim dispersion, Fresnel specular highlights,
+   elastic spring pull, sliding lens tabs, and Slide-to-Explore interaction.
+   ============================================================================ */
+
+:root {
+  --lg-surface: rgba(255, 255, 255, 0.56);
+  --lg-surface-strong: rgba(255, 255, 255, 0.72);
+  --lg-surface-clear: rgba(255, 255, 255, 0.34);
+  --lg-border: rgba(255, 255, 255, 0.78);
+  --lg-border-outer: rgba(15, 23, 42, 0.08);
+  --lg-shadow: 0 12px 34px -10px rgba(15, 23, 42, 0.14), 0 2px 8px -2px rgba(15, 23, 42, 0.06);
+  --lg-inner-top: inset 0 1.5px 1px rgba(255, 255, 255, 0.92);
+  --lg-inner-bottom: inset 0 -1.5px 2px rgba(15, 23, 42, 0.06);
+  --lg-inner-rim: inset 0 0 0 1px rgba(255, 255, 255, 0.52);
+  --lg-caustic: rgba(56, 189, 248, 0.22);
+  --lg-caustic-warm: rgba(168, 85, 247, 0.16);
+  --lg-grid-line: rgba(15, 23, 42, 0.06);
+  --lg-grid-node: rgba(15, 23, 42, 0.22);
+  --lg-lens-bg: rgba(255, 255, 255, 0.78);
+  --lg-lens-shadow: 0 6px 20px -4px rgba(15, 23, 42, 0.16), inset 0 1.5px 1px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(45, 124, 247, 0.14);
+}
+
+html.dark {
+  --lg-surface: rgba(17, 24, 39, 0.44);
+  --lg-surface-strong: rgba(17, 24, 39, 0.64);
+  --lg-surface-clear: rgba(255, 255, 255, 0.07);
+  --lg-border: rgba(255, 255, 255, 0.22);
+  --lg-border-outer: rgba(255, 255, 255, 0.09);
+  --lg-shadow: 0 18px 44px -12px rgba(0, 0, 0, 0.62), 0 4px 12px -2px rgba(0, 0, 0, 0.35);
+  --lg-inner-top: inset 0 1.25px 1px rgba(255, 255, 255, 0.36);
+  --lg-inner-bottom: inset 0 -1.5px 2px rgba(0, 0, 0, 0.38);
+  --lg-inner-rim: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  --lg-caustic: rgba(96, 165, 250, 0.22);
+  --lg-caustic-warm: rgba(192, 132, 252, 0.18);
+  --lg-grid-line: rgba(255, 255, 255, 0.055);
+  --lg-grid-node: rgba(255, 255, 255, 0.28);
+  --lg-lens-bg: rgba(255, 255, 255, 0.14);
+  --lg-lens-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.55), inset 0 1.25px 1px rgba(255, 255, 255, 0.42), inset 0 -1px 2px rgba(56, 189, 248, 0.22);
+}
+
+/* Architectural Drafting Grid Backdrop */
+.lg-drafting-grid {
+  background-image:
+    linear-gradient(to right, var(--lg-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--lg-grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+}
+
+.lg-section-frame {
+  position: relative;
+}
+
+.lg-grid-node {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--lg-grid-node);
+  background: #f8fafd;
+  pointer-events: none;
+  z-index: 15;
+}
+html.dark .lg-grid-node {
+  background: #0b0f19;
+}
+
+/* Core Liquid Glass Surface */
+.lg-surface {
+  position: relative;
+  background: var(--lg-surface);
+  backdrop-filter: blur(20px) saturate(190%) brightness(1.04);
+  -webkit-backdrop-filter: blur(20px) saturate(190%) brightness(1.04);
+  border: 1px solid var(--lg-border-outer);
+  box-shadow: var(--lg-shadow), var(--lg-inner-top), var(--lg-inner-bottom), var(--lg-inner-rim);
+  transition: box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Optical SVG Displacement Refraction (activated when Chromium supports backdrop-filter: url(#...)) */
+html.lg-svg-refract .lg-refract-pill {
+  backdrop-filter: url(#lg-pill-filter) blur(3px) saturate(185%) brightness(1.05);
+  -webkit-backdrop-filter: url(#lg-pill-filter) blur(3px) saturate(185%) brightness(1.05);
+}
+
+html.lg-svg-refract .lg-refract-lens {
+  backdrop-filter: url(#lg-lens-filter) blur(1.2px) saturate(210%) brightness(1.08);
+  -webkit-backdrop-filter: url(#lg-lens-filter) blur(1.2px) saturate(210%) brightness(1.08);
+}
+
+html.lg-svg-refract .lg-refract-card {
+  backdrop-filter: url(#lg-card-filter) blur(14px) saturate(180%);
+  -webkit-backdrop-filter: url(#lg-card-filter) blur(14px) saturate(180%);
+}
+
+/* Chromatic Fresnel Specular Rim Overlay */
+.lg-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(147, 197, 253, 0.35) 28%,
+    rgba(255, 255, 255, 0.08) 52%,
+    rgba(196, 181, 253, 0.32) 78%,
+    rgba(255, 255, 255, 0.65) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.72;
+}
+
+html.dark .lg-surface::before {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(96, 165, 250, 0.28) 28%,
+    rgba(255, 255, 255, 0.04) 52%,
+    rgba(192, 132, 252, 0.28) 78%,
+    rgba(255, 255, 255, 0.34) 100%
+  );
+  opacity: 0.88;
+}
+
+/* Dynamic Pointer Specular Caustic Glare */
+.lg-specular {
+  --mx: 50%;
+  --my: 50%;
+  --glare-op: 0;
+  overflow: hidden;
+}
+
+.lg-specular::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.34) 0%,
+    var(--lg-caustic) 32%,
+    var(--lg-caustic-warm) 56%,
+    transparent 76%
+  );
+  opacity: var(--glare-op);
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+html.dark .lg-specular::after {
+  background: radial-gradient(
+    280px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.18) 0%,
+    var(--lg-caustic) 35%,
+    var(--lg-caustic-warm) 58%,
+    transparent 76%
+  );
+}
+
+.lg-specular > * {
+  position: relative;
+  z-index: 3;
+}
+
+/* Floating Liquid Glass Header & Center Pill */
+.lg-header {
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.lg-header.lg-header-scrolled {
+  background: linear-gradient(to bottom, rgba(248, 250, 253, 0.78), rgba(248, 250, 253, 0.0));
+}
+html.dark .lg-header.lg-header-scrolled {
+  background: linear-gradient(to bottom, rgba(11, 15, 25, 0.78), rgba(11, 15, 25, 0.0));
+}
+
+.lg-nav-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 9999px;
+  background: var(--lg-surface-clear);
+}
+
+.lg-nav-lens {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  height: calc(100% - 8px);
+  border-radius: 9999px;
+  background: var(--lg-lens-bg);
+  box-shadow: var(--lg-lens-shadow);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  will-change: transform, width, opacity;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1.28, 0.36, 1),
+    width 0.38s cubic-bezier(0.22, 1.24, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+.lg-nav-item {
+  position: relative;
+  z-index: 3;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+/* Liquid Glass Buttons (Clear & Tinted) */
+.lg-btn {
+  position: relative;
+  border-radius: 9999px;
+  will-change: transform;
+  transition: transform 0.35s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.lg-btn:hover {
+  box-shadow: 0 16px 36px -10px rgba(45, 124, 247, 0.26), var(--lg-inner-top), var(--lg-inner-rim);
+}
+
+.lg-btn-tinted {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.88), rgba(79, 70, 229, 0.88));
+  color: #ffffff;
+  backdrop-filter: blur(18px) saturate(200%);
+  -webkit-backdrop-filter: blur(18px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    0 14px 34px -8px rgba(37, 99, 235, 0.48),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 4px rgba(15, 23, 42, 0.24);
+}
+
+.lg-btn-tinted:hover {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.94), rgba(99, 102, 241, 0.94));
+  box-shadow:
+    0 20px 40px -8px rgba(59, 130, 246, 0.58),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.68),
+    inset 0 -2px 4px rgba(15, 23, 42, 0.22);
+}
+
+.lg-btn-emerald {
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.9), rgba(16, 185, 129, 0.88));
+  color: #ffffff;
+  backdrop-filter: blur(18px) saturate(190%);
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    0 12px 30px -8px rgba(16, 185, 129, 0.45),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.5);
+}
+
+.lg-btn-pink {
+  background: linear-gradient(135deg, rgba(219, 39, 119, 0.9), rgba(225, 29, 72, 0.88));
+  color: #ffffff;
+  backdrop-filter: blur(18px) saturate(190%);
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    0 12px 30px -8px rgba(219, 39, 119, 0.45),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.5);
+}
+
+/* Sliding Lens Segmented Tabs (Showcase & Download Version Switcher) */
+.lg-tabs-track {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 9999px;
+}
+
+@media (max-width: 767px) {
+  .lg-tabs-track {
+    border-radius: 22px;
+  }
+}
+
+.lg-tabs-lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.86), rgba(79, 70, 229, 0.84));
+  box-shadow:
+    0 10px 24px -6px rgba(37, 99, 235, 0.5),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+    inset 0 -1.5px 2px rgba(15, 23, 42, 0.25);
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform, width, height;
+  transition:
+    transform 0.46s cubic-bezier(0.22, 1.26, 0.36, 1),
+    width 0.42s cubic-bezier(0.22, 1.22, 0.36, 1),
+    height 0.35s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.lg-tabs-lens.lg-lens-emerald {
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.9), rgba(16, 185, 129, 0.86));
+  box-shadow:
+    0 10px 24px -6px rgba(16, 185, 129, 0.52),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.58);
+}
+
+.lg-tabs-lens.lg-lens-pink {
+  background: linear-gradient(135deg, rgba(219, 39, 119, 0.9), rgba(225, 29, 72, 0.86));
+  box-shadow:
+    0 10px 24px -6px rgba(219, 39, 119, 0.52),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.58);
+}
+
+.lg-tab-item {
+  position: relative;
+  z-index: 3;
+  border-radius: 9999px;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  transition: color 0.22s ease, transform 0.25s ease;
+}
+
+.lg-tab-item.is-active {
+  color: #ffffff !important;
+}
+
+.lg-stable-dot {
+  background-color: #10b981;
+  transition: background-color 0.25s ease;
+}
+.lg-tab-item.is-active .lg-stable-dot {
+  background-color: #ffffff;
+}
+
+.lg-beta-dot {
+  background-color: #ec4899;
+  transition: background-color 0.25s ease;
+}
+.lg-tab-item.is-active .lg-beta-dot {
+  background-color: #ffffff;
+}
+
+.lg-beta-tag {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.lg-tab-item.is-active .lg-beta-tag {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+}
+
+/* ============================================================================
+   Hero Centerpiece: Interactive "Slide to Explore" Liquid Glass Slider
+   ============================================================================ */
+.lg-slide-track {
+  position: relative;
+  width: min(350px, 92vw);
+  height: 58px;
+  border-radius: 9999px;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: grab;
+  overflow: hidden;
+  background: var(--lg-surface-clear);
+}
+
+.lg-slide-track:active {
+  cursor: grabbing;
+}
+
+.lg-slide-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(45, 124, 247, 0.22), rgba(139, 92, 246, 0.24), rgba(56, 189, 248, 0.28));
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lg-slide-label {
+  position: relative;
+  z-index: 2;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding-left: 38px;
+  background: linear-gradient(
+    90deg,
+    rgba(71, 85, 105, 0.72) 0%,
+    rgba(15, 23, 42, 0.98) 45%,
+    rgba(71, 85, 105, 0.72) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: lgShimmerText 3.4s linear infinite;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+html.dark .lg-slide-label {
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.68) 0%,
+    rgba(255, 255, 255, 0.98) 45%,
+    rgba(148, 163, 184, 0.68) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes lgShimmerText {
+  0% { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
+}
+
+.lg-slide-thumb {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 68px;
+  height: 48px;
+  border-radius: 9999px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 10px 26px -6px rgba(15, 23, 42, 0.25),
+    inset 0 2px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(56, 189, 248, 0.25),
+    inset 2px 0 4px rgba(236, 72, 153, 0.16),
+    inset -2px 0 4px rgba(59, 130, 246, 0.2);
+  color: #1e293b;
+  will-change: transform;
+  pointer-events: none;
+}
+
+html.dark .lg-slide-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 12px 30px -6px rgba(0, 0, 0, 0.62),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.62),
+    inset 0 -2px 4px rgba(56, 189, 248, 0.3),
+    inset 2px 0 5px rgba(244, 114, 182, 0.22),
+    inset -2px 0 5px rgba(96, 165, 250, 0.28);
+  color: #ffffff;
+}
+
+.lg-slide-thumb.is-dragging {
+  background: rgba(255, 255, 255, 0.26);
+}
+html.dark .lg-slide-thumb.is-dragging {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+/* Reduced Motion Fallback */
+@media (prefers-reduced-motion: reduce) {
+  .lg-slide-label {
+    animation: none !important;
+  }
+  .lg-nav-lens,
+  .lg-tabs-lens,
+  .lg-btn {
+    transition: none !important;
+  }
+}
