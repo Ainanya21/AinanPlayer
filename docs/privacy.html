@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy &amp; Trakt Notice - AinanPlayer</title>
+  <meta name="description" content="Privacy Policy and third-party API notice for AinanPlayer, including Trakt PKCE OAuth data handling.">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <script>
+    if (localStorage.theme === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 dark:bg-[#080b12] dark:text-slate-200 antialiased">
+  <header class="sticky top-0 z-20 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#0c111d]/80 backdrop-blur-md">
+    <div class="max-w-3xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 font-bold text-slate-900 dark:text-white">
+        <img src="images/logo.png" alt="AinanPlayer" class="w-7 h-7">
+        <span>AinanPlayer</span>
+      </a>
+      <div class="flex items-center gap-4 text-sm">
+        <a href="#zh" class="text-slate-600 dark:text-slate-300 hover:text-blue-500 transition">简体中文</a>
+        <a href="index.html" class="text-slate-600 dark:text-slate-300 hover:text-blue-500 transition">Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-5 py-12 space-y-12">
+    <!-- English Section -->
+    <section id="en" class="space-y-6">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">Privacy Policy</p>
+        <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">AinanPlayer Privacy Policy</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Last updated: December 23, 2026</p>
+      </div>
+
+      <div class="p-5 rounded-2xl border border-blue-500/30 bg-blue-500/10 text-slate-900 dark:text-blue-100">
+        <p class="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-300 mb-1">Trakt API Notice</p>
+        <p class="text-sm leading-relaxed font-medium">AinanPlayer uses Trakt but is not endorsed or certified by Trakt.</p>
+      </div>
+
+      <div class="space-y-5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-2">1. Overview</h2>
+          <p>AinanPlayer is a Windows desktop media player for personal media libraries and media servers (such as Emby, Jellyfin, and Plex). We do not run advertising SDKs, sell user data, or track your browsing behavior across websites.</p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-2">2. Trakt Integration (Optional)</h2>
+          <p class="mb-2">If you choose to connect your Trakt account, AinanPlayer uses Trakt's official OAuth 2.0 Authorization Code flow with PKCE:</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>No Password Collection:</strong> Sign-in happens directly on Trakt's official authorization page. AinanPlayer never sees or stores your Trakt password.</li>
+            <li><strong>What Data Is Accessed:</strong> Your upcoming episode calendar, watch history, playback progress (scrobbling: start, pause, stop), and manual mark-as-watched actions.</li>
+            <li><strong>How Tokens Are Stored:</strong> Access and refresh tokens are stored locally on your device so the app can stay signed in and sync only when you use Trakt features.</li>
+            <li><strong>Revoking Access:</strong> You can disconnect your Trakt account inside AinanPlayer Settings at any time, or revoke AinanPlayer from your Trakt account settings.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-2">3. Local Storage &amp; Optional Cloud Sync</h2>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>Playback history, favorites, watchlist, preferences, and media server configurations are stored locally on your device by default.</li>
+            <li>If you voluntarily enable AinanPlayer's optional account cloud sync, only user-selected sync namespaces (such as playback history, favorites, watchlist, subscriptions, and preferences) are transmitted to the sync service. Sensitive local credentials and cloud drive cookies are stripped on the client and never uploaded in plain text.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-2">4. Third-Party Services</h2>
+          <p>Metadata, artwork, ratings, and optional calendar or scrobble features may communicate directly with third-party services such as Trakt, TMDB, Douban, or Bangumi according to their respective privacy policies. We only send the minimum request data required to fulfill the feature you invoke.</p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-2">5. Data Deletion &amp; Contact</h2>
+          <p>You may delete all local data by removing the app's local configuration files, or disconnect third-party accounts in Settings. For privacy questions or deletion requests regarding optional cloud sync accounts, please contact us via:</p>
+          <ul class="list-disc pl-5 space-y-1 mt-2">
+            <li>GitHub: <a href="https://github.com/Ainanya21/AinanPlayer" target="_blank" class="text-blue-600 dark:text-blue-400 underline">https://github.com/Ainanya21/AinanPlayer</a></li>
+            <li>Telegram Group: <a href="https://t.me/AinanPlayerChat" target="_blank" class="text-blue-600 dark:text-blue-400 underline">https://t.me/AinanPlayerChat</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-slate-200 dark:border-slate-800">
+
+    <!-- Chinese Section -->
+    <section id="zh" lang="zh-CN" class="space-y-6">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">隐私政策</p>
+        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">AinanPlayer 隐私政策</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">更新日期：2026 年 12 月 23 日</p>
+      </div>
+
+      <div class="space-y-4 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>1. 基本原则：</strong>AinanPlayer 是一款面向 Windows 桌面的本地媒体与个人媒体服务器播放器，不含广告 SDK，不会出售用户数据，也不会跨站追踪您的隐私行为。</p>
+        <p><strong>2. Trakt 账号授权（可选）：</strong>使用 Trakt 官方 OAuth 2.0 + PKCE 授权登录，全程在 Trakt 官网完成，客户端不会获取或保存您的 Trakt 密码。授权后仅用于读取追剧日历与观影记录、自动上报播放进度（Scrobble）以及手动标记已看；令牌仅保存在您的本地设备，随时可在设置中解除绑定或前往 Trakt 账户后台撤销授权。</p>
+        <p><strong>3. 本地存储与可选云同步：</strong>播放历史、收藏、待看清单、偏好设置与媒体服务器配置默认仅保存在本地设备。若您主动开启官方账号云同步，仅会同步您勾选的命名空间数据，本地网盘 Cookie 等敏感凭据会在客户端严格剥离，不会上传至云端。</p>
+        <p><strong>4. 第三方服务与声明：</strong>软件展示的影视元数据、评分、剧集日历等可能直接请求 Trakt、TMDB、豆瓣、Bangumi 等第三方接口，并受其各自隐私政策约束。<strong>AinanPlayer uses Trakt but is not endorsed or certified by Trakt.</strong>（AinanPlayer 使用了 Trakt API，但并非由 Trakt 官方背书或认证。）</p>
+        <p><strong>5. 数据删除与联系：</strong>卸载或删除本地配置目录即可清除全部本地数据。如需咨询或删除云同步账号数据，可通过 <a href="https://github.com/Ainanya21/AinanPlayer" target="_blank" class="text-blue-600 dark:text-blue-400 underline">GitHub 仓库</a> 或 <a href="https://t.me/AinanPlayerChat" target="_blank" class="text-blue-600 dark:text-blue-400 underline">Telegram 交流群</a> 联系我们。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+    <p>© 2026 Ainan Studio. AinanPlayer uses Trakt but is not endorsed or certified by Trakt.</p>
+  </footer>
+</body>
+</html>

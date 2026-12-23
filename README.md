@@ -168,6 +168,7 @@ AinanPlayer natively supports **Emby**, **Jellyfin**, **Plex**, and **fnOS (é£žç
 2. **Third-Party Data Sources**: All subscriptions, crawlers, cloud accounts, and playback links are configured or imported by users from third-party sources. The developers assume no liability for third-party content or availability.
 3. **Lawful Usage**: Intended solely for research, learning, and multimedia exchange in compliance with applicable laws and intellectual property rights.
 4. **Copyright Notice**: Contact the respective third-party hosting service or API provider directly regarding any user-imported source concerns.
+5. **Trakt Notice**: AinanPlayer uses Trakt but is not endorsed or certified by Trakt. See our [Privacy Policy](https://ainanya21.github.io/AinanPlayer/privacy.html).
 
 ---
 
