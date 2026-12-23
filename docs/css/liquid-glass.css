@@ -174,15 +174,17 @@ html.dark .lg-specular::after {
 /* Floating Liquid Glass Header & Center Pill */
 .lg-header {
   background: transparent;
-  border-bottom: 1px solid transparent;
-  transition: background-color 0.35s ease, border-color 0.35s ease;
+  border-bottom: none;
+  transition: background-color 0.35s ease;
 }
 
 .lg-header.lg-header-scrolled {
-  background: linear-gradient(to bottom, rgba(248, 250, 253, 0.78), rgba(248, 250, 253, 0.0));
+  background: linear-gradient(to bottom, rgba(248, 250, 253, 0.78), rgba(248, 250, 253, 0.0)) no-repeat;
+  background-size: 100% 100%;
 }
 html.dark .lg-header.lg-header-scrolled {
-  background: linear-gradient(to bottom, rgba(11, 15, 25, 0.78), rgba(11, 15, 25, 0.0));
+  background: linear-gradient(to bottom, rgba(11, 15, 25, 0.78), rgba(11, 15, 25, 0.0)) no-repeat;
+  background-size: 100% 100%;
 }
 
 .lg-nav-pill {
