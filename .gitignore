@@ -1,0 +1,93 @@
+# ==========================================
+# AinanPlayer .gitignore
+# ==========================================
+
+# Visual Studio & .NET Build Artifacts
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+ARM64/
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.exe
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+.vscode/
+
+# Closed-Source Local Code & Projects (Preserved locally, excluded from public repo)
+CatPawPlayer.Installer/
+CatPawPlayer.NativeWin/
+CatPawPlayer.WinUI/
+CatPawPlayer/
+LeafReader/
+start-reader.cmd
+start-native-win.cmd
+start-winui3.cmd
+run.ps1
+build_icon.cs
+build_icon.exe
+cat_spider_server.js
+create_packages.js
+spiderHost.js
+CHANGELOG.md
+global.json
+NuGet.Config
+
+# Windows App SDK / NuGet Packages Cache & Local Tools
+.packages/
+packages/
+.dotnet/
+tools/
+dotnet-install.ps1
+*.nupkg
+project.lock.json
+project.assets.json
+*.nuget.props
+*.nuget.targets
+
+# Distribution & Installer Output (Uploaded to GitHub Releases)
+dist/
+*.msi
+*.appx
+*.appxbundle
+*.msix
+*.msixbundle
+*.zip
+*.7z
+
+# Node.js & Temporary Test Scripts
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+find_*.js
+inspect_*.js
+test_*.js
+*.log
+
+# Windows OS Generated
+Thumbs.db
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msm
+*.msp
+
+# Local App Runtime Storage
+%LocalAppData%/CatPawPlayer/
+%LocalAppData%/AinanPlayer/
+AppData/
+runtime/
+scratch/
