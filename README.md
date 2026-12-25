@@ -8,7 +8,7 @@
 [![iOS Beta](https://img.shields.io/badge/iOS_Beta-v2.6.0-black?style=flat-square&logo=apple)](https://ainanya21.github.io/AinanPlayer/)
 [![Android Beta](https://img.shields.io/badge/Android_Beta-v2.6.2-3DDC84?style=flat-square&logo=android&logoColor=white)](https://ainanya21.github.io/AinanPlayer/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=flat-square&logo=windows)](https://github.com/Ainanya21/AinanPlayer)
-[![Framework](https://img.shields.io/badge/UI-WinUI%203%20%2F%20Windows%20App%20SDK%201.6-8860D0?style=flat-square&logo=microsoft)](https://github.com/Ainanya21/AinanPlayer)
+[![Framework](https://img.shields.io/badge/UI-WinUI%203%20%2F%20Windows%20App%20SDK%202.7-8860D0?style=flat-square&logo=microsoft)](https://github.com/Ainanya21/AinanPlayer)
 [![.NET](https://img.shields.io/badge/.NET-8.0%20LTS-512BD4?style=flat-square&logo=dotnet)](https://dotnet.microsoft.com/)
 [![Telegram Channel](https://img.shields.io/badge/Telegram-Channel-2CA5E0?style=flat-square&logo=telegram)](https://t.me/AinanPlayer)
 [![Telegram Group](https://img.shields.io/badge/Telegram-Group-2CA5E0?style=flat-square&logo=telegram)](https://t.me/AinanPlayerChat)
@@ -61,7 +61,7 @@
 ## Key Features
 
 * **Native WinUI 3 + Fluent 2**:
-  * Built on Windows App SDK 1.6 with smooth unified transitions.
+  * Built on Windows App SDK 2.7 with smooth unified transitions.
   * Dedicated **Light / Dark sliding toggle** right on the top bar beside Home, plus 4 hot-swappable app icon styles (**Classic Blue**, **Aurora Pink**, **Obsidian Dark**, **Neon Cyber**).
 * **Three Upgraded Playback Engines & Dual-Mode Architecture**:
   * Built-in **MPV ([Yaozhil/mpv-Yaozhi](https://github.com/Yaozhil/mpv-Yaozhi)) / LibVLC / Native MediaFoundation** engines upgraded for out-of-the-box 4K UHD, HEVC/H.265, HDR, Dolby Vision, and 60/120FPS hardware decoding.

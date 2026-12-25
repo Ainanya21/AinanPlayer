@@ -8,7 +8,7 @@
 [![iOS 内测版](https://img.shields.io/badge/iOS_内测版-v2.6.0-black?style=flat-square&logo=apple)](https://ainanya21.github.io/AinanPlayer/)
 [![Android 内测版](https://img.shields.io/badge/Android_内测版-v2.6.2-3DDC84?style=flat-square&logo=android&logoColor=white)](https://ainanya21.github.io/AinanPlayer/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=flat-square&logo=windows)](https://github.com/Ainanya21/AinanPlayer)
-[![Framework](https://img.shields.io/badge/UI-WinUI%203%20%2F%20Windows%20App%20SDK%201.6-8860D0?style=flat-square&logo=microsoft)](https://github.com/Ainanya21/AinanPlayer)
+[![Framework](https://img.shields.io/badge/UI-WinUI%203%20%2F%20Windows%20App%20SDK%202.7-8860D0?style=flat-square&logo=microsoft)](https://github.com/Ainanya21/AinanPlayer)
 [![.NET](https://img.shields.io/badge/.NET-8.0%20LTS-512BD4?style=flat-square&logo=dotnet)](https://dotnet.microsoft.com/)
 [![Telegram Channel](https://img.shields.io/badge/Telegram-Channel-2CA5E0?style=flat-square&logo=telegram)](https://t.me/AinanPlayer)
 [![Telegram Group](https://img.shields.io/badge/Telegram-Group-2CA5E0?style=flat-square&logo=telegram)](https://t.me/AinanPlayerChat)
@@ -61,7 +61,7 @@
 ## 核心亮点
 
 * **原生 WinUI 3 + Fluent 2**：
-  * 基于 Windows App SDK 1.6 构建，全局统一流畅过渡动效。
+  * 基于 Windows App SDK 2.7 构建，全局统一流畅过渡动效。
   * 顶栏首页左侧配备**深浅色滑动切换开关**（浅色 / 深色无缝实时切换），并支持「经典蔚蓝」、「幻彩粉紫」、「曜石银黑」、「霓虹暗夜」4 款应用图标风格一键热切换。
 * **三大播放内核升级 & 双模式架构**：
   * 内置 **MPV（[Yaozhil/mpv-Yaozhi](https://github.com/Yaozhil/mpv-Yaozhi)）/ LibVLC / 系统原生** 三大播放内核全面升级，开箱即享 4K UHD、HEVC/H.265、HDR、杜比视界与 60/120FPS 硬件解码。
