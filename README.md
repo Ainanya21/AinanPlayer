@@ -3,8 +3,8 @@
 # <img src="docs/images/logo.png" width="38" height="38" align="absmiddle" alt="Logo" /> AinanPlayer
 ### Modern Windows 11 Media Aggregation, Music, Live TV & 4K Player
 
-[![Stable Release](https://img.shields.io/badge/Release-v5.2.1-0078D6?style=flat-square&logo=github)](https://github.com/Ainanya21/AinanPlayer/releases/tag/v5.2.1)
-[![Windows Beta](https://img.shields.io/badge/Windows_Beta-v6.0.0-E0245E?style=flat-square&logo=windows)](https://ainanya21.github.io/AinanPlayer/)
+[![Stable Release](https://img.shields.io/badge/Release-v5.4.0-0078D6?style=flat-square&logo=github)](https://github.com/Ainanya21/AinanPlayer/releases/tag/v5.4.0)
+[![Windows Beta](https://img.shields.io/badge/Windows_Beta-v6.3.0-E0245E?style=flat-square&logo=windows)](https://ainanya21.github.io/AinanPlayer/)
 [![iOS Beta](https://img.shields.io/badge/iOS_Beta-v2.6.0-black?style=flat-square&logo=apple)](https://ainanya21.github.io/AinanPlayer/)
 [![Android Beta](https://img.shields.io/badge/Android_Beta-v2.6.2-3DDC84?style=flat-square&logo=android&logoColor=white)](https://ainanya21.github.io/AinanPlayer/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=flat-square&logo=windows)](https://github.com/Ainanya21/AinanPlayer)
@@ -101,9 +101,9 @@ Visit the [**Releases Page**](https://github.com/Ainanya21/AinanPlayer/releases)
 
 | Package Type | Description | Recommended Usage |
 | :--- | :--- | :--- |
-| **`AinanPlayer_v5.2.1_Setup.exe`** | Modern setup wizard with custom install path and desktop shortcut | **Official Stable Release (正式稳定版)**; recommended for all users |
-| **`AinanPlayer_v5.2.1_Portable.zip`** | Portable standalone green archive | Extract and run directly; ideal for USB drives |
-| **`AinanPlayer_v6.0.0 (Beta)`** | Latest Windows Beta (Music hub, Styled Danmaku, Cloud Sync, fnOS) | **Windows Insider Beta (捐赠专属内测版)**; available via official website |
+| **`AinanPlayer_v5.4.0_Setup.exe`** | Modern setup wizard with custom install path and desktop shortcut | **Official Stable Release (正式稳定版)**; recommended for all users |
+| **`AinanPlayer_v5.4.0_Portable.zip`** | Portable standalone green archive | Extract and run directly; ideal for USB drives |
+| **`AinanPlayer_v6.3.0 (Beta)`** | Latest Windows Beta (Music hub, Styled Danmaku, Cloud Sync, fnOS) | **Windows Insider Beta (捐赠专属内测版)**; available via official website |
 | **`AinanPlayer_iOS_v2.6.0 (Beta)`** | iOS IPA package (no TestFlight; self-signing via TrollStore / AltStore / certificates) | **iOS Insider Beta (iOS 内测版)**; available via official website |
 | **`AinanPlayer_Android_v2.6.2 (Beta)`** | Android APK phone & tablet package (no TV build; adapted for Pad UI) | **Android Insider Beta (Android 内测版)**; available via official website |
 
